@@ -15,6 +15,21 @@
 
 **Drift** lets you open a tab on two devices, scan a QR code or enter a 4-word room code, and stream files, zipped folders, and live text/code snippets directly device-to-device. **Zero cloud storage, zero file uploads.**
 
+<div align="center">
+  <table>
+    <tr>
+      <td align="center" width="66%">
+        <img src=".github/assets/desktop-mockup.png" alt="Drift Desktop Studio" />
+        <br /><sub><strong>Desktop</strong> — Drop zone, live snippets &amp; QR pairing</sub>
+      </td>
+      <td align="center" width="34%">
+        <img src=".github/assets/mobile-mockup.png" alt="Drift Mobile & Tablet Shell" />
+        <br /><sub><strong>Mobile &amp; Tablet</strong> — Adaptive pairing &amp; bottom nav</sub>
+      </td>
+    </tr>
+  </table>
+</div>
+
 ## Architecture
 
 ```text
