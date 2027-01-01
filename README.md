@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="client/public/logo-full.png" alt="Drift" width="140" />
+  <img src=".github/assets/logo-badge.png" alt="Drift" width="148" />
   <p><strong>Zero-server P2P file, folder, and snippet transfer directly between browsers.</strong></p>
   <p>
     <img src="https://img.shields.io/badge/WebRTC-DataChannels-141413?style=flat-square" alt="WebRTC" />
