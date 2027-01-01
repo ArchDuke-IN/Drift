@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --canvas: #F5F3EE;
+    --surface: #FFFFFF;
+    --ink: #141413;
+    --ink-muted: #66645E;
+    --border-hairline: #E6E3DC;
+  }
+
+  html {
+    font-family: 'SF Pro Display', sans-serif;
+    background-color: var(--canvas);
+    color: var(--ink);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3 {
+    font-family: 'SF Pro Display', sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: ui-monospace, 'SF Mono', 'JetBrains Mono', SFMono-Regular, monospace;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid #141413;
+    outline-offset: 2px;
+  }
+}
+
+/* Masked word-by-word text reveal */
+@keyframes word-reveal {
+  0% {
+    transform: translateY(110%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+
+.reveal-word {
+  display: inline-block;
+  animation: word-reveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Preloader curtain exit */
+@keyframes preloader-exit {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}
+
+.preloader-exit {
+  animation: preloader-exit 0.55s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}

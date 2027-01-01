@@ -1,0 +1,22 @@
+{
+  "name": "Drift",
+  "short_name": "Drift",
+  "description": "Zero-server P2P file, folder, and snippet transfer over encrypted WebRTC.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F3EE",
+  "theme_color": "#F5F3EE",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
