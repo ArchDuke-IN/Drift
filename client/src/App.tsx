@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { MotionConfig } from "framer-motion";
 import gsap from "gsap";
+import { CookieNotice } from "./components/CookieNotice";
+import { Footer } from "./components/Footer";
+import { LegalModal, type LegalDoc } from "./components/LegalModal";
 import { MobileShell } from "./components/MobileShell";
 import { Navbar } from "./components/Navbar";
 import { Preloader } from "./components/Preloader";
 import { TransferStudio } from "./components/TransferStudio";
-import { Footer } from "./components/Footer";
 import { usePeerDrop } from "./hooks/usePeerDrop";
 import { useDevicePlatform } from "./lib/platform";
 
@@ -15,8 +17,27 @@ const HERO_LINE_2 = ["device", "to", "device."];
 export function App() {
   const peer = usePeerDrop();
   const [ready, setReady] = useState(false);
+  const [legalDoc, setLegalDoc] = useState<LegalDoc>(null);
+  const [showCookieNotice, setShowCookieNotice] = useState<boolean>(() => {
+    if (typeof window === "undefined") return false;
+    const hasCookie = document.cookie.includes("drift_consent=accepted");
+    const hasLocal = window.localStorage.getItem("drift_consent") === "accepted";
+    return !hasCookie && !hasLocal;
+  });
   const platform = useDevicePlatform();
   const mainRef = useRef<HTMLElement>(null);
+
+  const acceptCookies = useCallback(() => {
+    document.cookie = "drift_consent=accepted; max-age=31536000; path=/; SameSite=Lax";
+    window.localStorage.setItem("drift_consent", "accepted");
+    setShowCookieNotice(false);
+  }, []);
+
+  const resetCookies = useCallback(() => {
+    document.cookie = "drift_consent=; max-age=0; path=/; SameSite=Lax";
+    window.localStorage.removeItem("drift_consent");
+    setShowCookieNotice(true);
+  }, []);
 
   const handlePreloaderDone = useCallback(() => {
     setReady(true);
@@ -136,7 +157,20 @@ export function App() {
           />
         )}
 
-        {platform === "desktop" && <Footer />}
+        {platform === "desktop" && <Footer onOpenLegal={setLegalDoc} />}
+
+        <CookieNotice
+          visible={ready && platform === "desktop" && showCookieNotice}
+          onAccept={acceptCookies}
+          onManage={() => setLegalDoc("cookies")}
+        />
+
+        <LegalModal
+          doc={legalDoc}
+          onClose={() => setLegalDoc(null)}
+          onAcceptCookies={acceptCookies}
+          onResetCookies={resetCookies}
+        />
       </div>
     </MotionConfig>
   );

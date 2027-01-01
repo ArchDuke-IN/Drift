@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { EMIL_SPRING } from "../lib/motion";
+import type { LegalDoc } from "./LegalModal";
 
 const LETTERS = ["D", "r", "i", "f", "t"];
 const PALETTE = ["#141413", "#FFFFFF"];
@@ -121,7 +122,11 @@ function PixelField({ mirror = false }: { mirror?: boolean }) {
   );
 }
 
-export function Footer() {
+interface FooterProps {
+  onOpenLegal: (doc: Exclude<LegalDoc, null>) => void;
+}
+
+export function Footer({ onOpenLegal }: FooterProps) {
   return (
     <footer className="mt-auto w-full bg-[#F5F3EE] px-4 pt-16 pb-10 sm:pt-24 sm:pb-12">
       <div className="mx-auto max-w-5xl">
@@ -145,23 +150,41 @@ export function Footer() {
           </div>
 
           <div className="flex flex-col gap-2.5">
-            <span className="font-semibold text-[#141413]">Experience</span>
-            <a href="?os=desktop" className="text-[#66645E] transition-colors hover:text-[#141413]">
-              Desktop
-            </a>
-            <a href="?os=ios" className="text-[#66645E] transition-colors hover:text-[#141413]">
-              iOS View
-            </a>
-            <a href="?os=android" className="text-[#66645E] transition-colors hover:text-[#141413]">
-              Android View
-            </a>
+            <span className="font-semibold text-[#141413]">Legal</span>
+            <button
+              type="button"
+              onClick={() => onOpenLegal("privacy")}
+              className="w-fit text-left text-[#66645E] transition-colors hover:text-[#141413]"
+            >
+              Privacy Policy
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenLegal("terms")}
+              className="w-fit text-left text-[#66645E] transition-colors hover:text-[#141413]"
+            >
+              Terms of Use
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenLegal("cookies")}
+              className="w-fit text-left text-[#66645E] transition-colors hover:text-[#141413]"
+            >
+              Cookie Settings
+            </button>
           </div>
 
           <div className="flex flex-col gap-2.5">
-            <span className="font-semibold text-[#141413]">Privacy</span>
-            <span className="text-[#66645E]">End-to-end encrypted</span>
+            <span className="font-semibold text-[#141413]">Compliance</span>
+            <button
+              type="button"
+              onClick={() => onOpenLegal("security")}
+              className="w-fit text-left text-[#66645E] transition-colors hover:text-[#141413]"
+            >
+              E2E Encryption
+            </button>
             <span className="text-[#66645E]">Zero cloud storage</span>
-            <span className="text-[#66645E]">Direct device transfer</span>
+            <span className="text-[#66645E]">GDPR data-minimal</span>
           </div>
 
           <div className="flex flex-col gap-2.5">
