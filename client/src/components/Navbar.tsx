@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { RefreshCw } from "lucide-react";
 import type { ConnectionPhase } from "../hooks/usePeerDrop";
@@ -15,6 +15,25 @@ interface NavbarProps {
 export function Navbar({ phase, logoVisible, platform, onNewRoom }: NavbarProps) {
   const isConnected = phase === "connected";
   const [spinCount, setSpinCount] = useState(0);
+  const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const lastYRef = useRef(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      if (y > 80 && y > lastYRef.current + 4) {
+        setHidden(true);
+      } else if (y < lastYRef.current - 4 || y <= 40) {
+        setHidden(false);
+      }
+      lastYRef.current = y;
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const handleNewRoom = () => {
     setSpinCount((c) => c + 1);
@@ -84,10 +103,23 @@ export function Navbar({ phase, logoVisible, platform, onNewRoom }: NavbarProps)
   }
 
   return (
-    <header className="sticky top-4 z-50 px-4 pt-[env(safe-area-inset-top)]">
+    <motion.header
+      animate={{
+        y: hidden ? -72 : 0,
+        opacity: hidden ? 0 : 1,
+      }}
+      transition={EMIL_SPRING}
+      className={`sticky top-4 z-50 px-4 pt-[env(safe-area-inset-top)] ${
+        hidden ? "pointer-events-none" : ""
+      }`}
+    >
       <nav
-        className={`mx-auto flex w-full max-w-4xl items-center justify-between rounded-full border border-[#E6E3DC] px-3.5 py-2 shadow-[0_4px_24px_rgba(20,20,19,0.05)] ${
-          platform === "ios" ? "bg-white/80 backdrop-blur-xl" : "bg-white/90 backdrop-blur-md"
+        className={`mx-auto flex w-full max-w-4xl items-center justify-between rounded-full border px-3.5 py-2 transition-all duration-300 ${
+          scrolled
+            ? "border-[#E6E3DC]/60 bg-[#F5F3EE]/75 shadow-none backdrop-blur-xl"
+            : platform === "ios"
+            ? "border-[#E6E3DC] bg-white/80 shadow-[0_4px_24px_rgba(20,20,19,0.05)] backdrop-blur-xl"
+            : "border-[#E6E3DC] bg-white/90 shadow-[0_4px_24px_rgba(20,20,19,0.05)] backdrop-blur-md"
         }`}
       >
         <a href="#" className="flex items-center gap-2.5 pl-1.5">
@@ -147,6 +179,6 @@ export function Navbar({ phase, logoVisible, platform, onNewRoom }: NavbarProps)
           </motion.button>
         </div>
       </nav>
-    </header>
+    </motion.header>
   );
 }
